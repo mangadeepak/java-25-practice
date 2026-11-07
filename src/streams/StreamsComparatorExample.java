@@ -9,8 +9,8 @@ import database.data.StudentDataBase;
 
 public class StreamsComparatorExample {
 
-    private static void printSortedStudentList(List<Student> students) {
-        System.out.println("============== List of sorted students =========");
+    private static void sortStudentsByName(List<Student> students) {
+        System.out.println("============== Sorted students, by name =========");
         List<Student> sortedList = students
                                         .stream()
                                         .sorted(Comparator.comparing(Student::getName))
@@ -19,10 +19,31 @@ public class StreamsComparatorExample {
 
     }
 
+    private static void sortStudentsByGpa(List<Student> students) {
+        System.out.println("============== Sorted students, by GPA in Asc order =========");
+        List<Student> sortedList = students
+                                        .stream()
+                                        .sorted(Comparator.comparing(Student::getGpa))
+                                        .collect(Collectors.toList());
+        sortedList.forEach(System.out::println);
+
+    }
+
+    private static void sortStudentsByGpaInDescOrder(List<Student> students) {
+        System.out.println("============== Sorted students, by GPA in Desc order =========");
+        List<Student> sortedList = students
+                                        .stream()
+                                        .sorted(Comparator.comparing(Student::getGpa).reversed())
+                                        .collect(Collectors.toList());
+        sortedList.forEach(System.out::println);
+
+    }
+
     public static void main(String[] args) {
         List<Student> students = StudentDataBase.getAllStudents();
-        StreamsComparatorExample.printSortedStudentList(students);
-
+        StreamsComparatorExample.sortStudentsByName(students);
+        StreamsComparatorExample.sortStudentsByGpa(students);
+        StreamsComparatorExample.sortStudentsByGpaInDescOrder(students);
     }
 
 }
