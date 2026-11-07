@@ -4,8 +4,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.Supplier;
 
-import functionalprogramming.basics.data.Student;
-import functionalprogramming.basics.data.StudentDataBase;
+import database.data.Student;
+import database.data.StudentDataBase;
 
 public class SupplierExample {
 

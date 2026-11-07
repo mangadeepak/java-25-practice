@@ -3,8 +3,8 @@ package functionalprogramming.basics;
 import java.util.List;
 import java.util.function.Predicate;
 
-import functionalprogramming.basics.data.Student;
-import functionalprogramming.basics.data.StudentDataBase;
+import database.data.Student;
+import database.data.StudentDataBase;
 
 public class PredicateExample {
 

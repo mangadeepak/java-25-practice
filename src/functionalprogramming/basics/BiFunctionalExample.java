@@ -6,8 +6,8 @@ import java.util.Map;
 import java.util.function.BiFunction;
 import java.util.function.Predicate;
 
-import functionalprogramming.basics.data.Student;
-import functionalprogramming.basics.data.StudentDataBase;
+import database.data.Student;
+import database.data.StudentDataBase;
 
 public class BiFunctionalExample {
 

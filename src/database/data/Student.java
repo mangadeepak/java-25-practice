@@ -1,4 +1,4 @@
-package functionalprogramming.basics.data;
+package database.data;
 
 import java.util.ArrayList;
 import java.util.List;
