@@ -11,8 +11,8 @@ public class StreamsFlatMapExample {
     private static void printStudentActivities(List<Student> students) {
         List<String> activities = students
                                     .stream()
-                                    .map(Student::getActivities)
-                                    .flatMap(List::stream)
+                                    .map(Student::getActivities)//stateless
+                                    .flatMap(List::stream)//stateless
                                     .collect(Collectors.toList());
         System.out.println(activities);
     }

@@ -21,13 +21,7 @@ public class StreamReduceExample {
     private static void printStudentWithHighestGPA(List<Student> students) {
         Optional<String> studentNameWithHigeshtGPA = students
                                         .stream()
-                                        .reduce((student1, student2) -> {
-                                            if(student1.getGpa() > student2.getGpa()) {
-                                                return student1;
-                                            } else {
-                                                return student2;
-                                            }
-                                        })
+                                        .reduce((student1, student2) -> student1.getGpa() > student2.getGpa() ? student1 : student2)
                                         .map(student -> student.getName());
         System.out.println("Student with hightest GPA is : " + studentNameWithHigeshtGPA.get());
     }

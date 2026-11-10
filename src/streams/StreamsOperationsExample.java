@@ -12,11 +12,11 @@ public class StreamsOperationsExample {
         System.out.println("===========Executing printDistinctActivitiesInSortedOrder()");
         List<String> activities = students
                                     .stream()
-                                    .map(Student::getActivities)
-                                    .flatMap(List::stream)
-                                    .distinct()
-                                    .sorted()
-                                    .map(String::toUpperCase)
+                                    .map(Student::getActivities)//stateless - as map doesn't need to know other elements to perform its task.
+                                    .flatMap(List::stream)//stateless 
+                                    .distinct()//stateful - as distinct should have information of other elements in the stream to perform its task.
+                                    .sorted()//stateful
+                                    .map(String::toUpperCase)//stateless
                                     .collect(Collectors.toList());
         System.out.println(activities);
     }
