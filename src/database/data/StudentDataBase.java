@@ -2,8 +2,19 @@ package database.data;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
+import java.util.function.Supplier;
 
 public class StudentDataBase {
+
+    /**
+     * student supplier
+     */
+    public static Supplier<Student> studentSupplier = () -> {
+        Student student = new Student("Adam",2,3.6, "male",Arrays.asList("swimming", "basketball","volleyball"), 11);
+        student.setBike(Optional.ofNullable(new Bike("PulsarNS400Z", "2026")));
+        return student;
+    };
 
     /**
      * Total of 6 students in the database.
