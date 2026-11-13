@@ -1,7 +1,16 @@
 {
     "java.project.sourcePaths": [
         "resources",
-        "src"
+        "src",
+        "moduletwo\\src",
+        "moduleone\\src",
+        "modulethree\\src",
+        "modulefour\\src"
     ],
-    "java.project.referencedLibraries": []
+    "java.project.referencedLibraries": [
+        "c:\\Apps\\Personal\\java-21-practise\\lib\\jackson-datatype-jsr310-2.14.1.jar",
+        "c:\\Apps\\Personal\\java-21-practise\\lib\\jackson-databind-2.14.1.jar",
+        "c:\\Apps\\Personal\\java-21-practise\\lib\\jackson-core-2.14.1.jar",
+        "c:\\Apps\\Personal\\java-21-practise\\lib\\jackson-annotations-2.14.1.jar"
+    ]
 }

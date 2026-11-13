@@ -1,0 +1,15 @@
+---------------
+Serving Folders|
+---------------
+http://127.0.0.1:8000/src/httpclient/resources/
+
+---------------------
+Retrieve All Movies:|
+---------------------
+http://127.0.0.1:8000/src/httpclient/resources/movies.json
+
+
+----------------------
+Retrieve Movie By id: |
+----------------------
+http://127.0.0.1:8000/src/httpclient/resources/movie_by_id.json
