@@ -12,10 +12,8 @@ public class FormattingLocalDateExample {
     }
 
     public static void formatLocalDate() {
-
         LocalDate localDate = LocalDate.now();
         System.out.println(localDate.format(DateTimeFormatter.ofPattern("yyyy|MM|dd")));
-
     }
 
     public static void main(String[] args) {
