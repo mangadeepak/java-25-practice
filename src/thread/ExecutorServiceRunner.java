@@ -11,7 +11,14 @@ import java.util.stream.IntStream;
 class Task1 extends Thread {
     public void run() {
         System.out.println("Thread 1: Started");
-        IntStream.range(101, 150).forEach(num -> System.out.print(num + " "));
+        IntStream.range(101, 150).forEach(num -> {
+            System.out.print(num + " ");
+            /*  try {
+                Thread.sleep(50);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } */
+        });
         System.out.println("\nThread 1: End");
     }
 }
@@ -20,7 +27,14 @@ class Task2 implements Runnable {
     @Override 
     public void run() {
         System.out.println("Thread 2: Started");
-        IntStream.range(201, 250).forEach(num -> System.out.print(num + " "));
+        IntStream.range(201, 250).forEach(num -> {
+            System.out.print(num + " ");
+            /* try {
+                Thread.sleep(50);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } */
+        });
         System.out.println("\nThread 2: End");
     }
 }
@@ -50,10 +64,10 @@ public class ExecutorServiceRunner {
 
     public static void runSingleThreadExecutor() {
         // This will helps in running all configured task 1 by one
-        ExecutorService executorService = Executors.newSingleThreadExecutor();
-        executorService.execute(new Task1());
-        executorService.execute(new Thread(new Task2()));
-        executorService.shutdown();
+        try(ExecutorService executorService = Executors.newSingleThreadExecutor()) {
+            executorService.execute(new Task1());
+            executorService.execute(new Thread(new Task2()));
+        }
     }
 
     public static void runMultipleThreadExecutor() {
@@ -96,11 +110,22 @@ public class ExecutorServiceRunner {
         executorService.shutdown();
     }
 
+    private static void runVirtualThreads() throws InterruptedException {
+        //Virtual threads are one created in JVM unlike other threads which are OS based. Benefits: Cost and Performace efficient, cheap context switch
+        try(ExecutorService executorService = Executors.newVirtualThreadPerTaskExecutor()) {
+            executorService.execute(new Task1());
+            executorService.execute(new Task1());
+            executorService.execute(new Task2());
+            executorService.close();
+        }
+    }
+
     public static void main(String[] args) throws InterruptedException, ExecutionException {
         //ExecutorServiceRunner.runSingleThreadExecutor();
         //ExecutorServiceRunner.runMultipleThreadExecutor();
         //ExecutorServiceRunner.runCallable();
         //ExecutorServiceRunner.runMultipleCallable();
-        ExecutorServiceRunner.runAnyCallable();
+        //ExecutorServiceRunner.runAnyCallable();
+        ExecutorServiceRunner.runVirtualThreads();
     }
 }

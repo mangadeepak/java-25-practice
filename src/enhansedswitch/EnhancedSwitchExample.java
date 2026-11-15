@@ -1,5 +1,10 @@
 import java.time.Month;
 
+import enhansedswitch.domain.CustomerMessage;
+import enhansedswitch.domain.Feedback;
+import enhansedswitch.domain.Message;
+import enhansedswitch.domain.SupportRequest;
+
 
 private int getDaysV2(Month month, int year) {
     return switch (month){
@@ -31,10 +36,28 @@ private int getDaysV4(Month month, int year) {
     };
 }
 
+private String getCustomerMessageDetails(CustomerMessage customerMessage) {
+    return switch (customerMessage){
+        case Message(String text) -> "Type: %s, Text: %s".formatted("Message", text);
+        case Feedback(int rating, String description) -> "Type: %s, Rating: %d*, Description: %s".formatted("Feedback", rating, description);
+    };
+}
+
+
+private String getSupportRequestDetails(SupportRequest supportRequest) {
+    return switch (supportRequest){
+        case SupportRequest(String user, Message (String text)) -> "SupportRequest from User '%s' :::: Type: %s, Text: %s".formatted(user,"Message", text);
+        case SupportRequest(String user, Feedback(int rating, String description)) -> "SupportRequest from User '%s' :::: Type: %s, Rating: %d*, Description: %s".formatted(user, "Feedback", rating, description);
+    };
+}
+
 void main() {
 
     IO.println("Number of days : " +getDaysV2(Month.AUGUST, 2026));
     IO.println("Number of days : " +getDaysV3(Month.AUGUST, 2026));
     IO.println("Number of days : " +getDaysV4(Month.FEBRUARY, 2026));
-
+    IO.println("CustomerMessage: " + getCustomerMessageDetails(new Feedback(5, "Hello World!!!")));
+    IO.println("CustomerMessage: " + getCustomerMessageDetails(new Message("Hello World!!!")));
+    IO.println("SupportRequest: " + getSupportRequestDetails(new SupportRequest("Anonymous", new Message("Hello World!!!"))));
+    IO.println("SupportRequest: " + getSupportRequestDetails(new SupportRequest("Anonymous", new Feedback(5, "Hello World!!!"))));
 }
